@@ -15,10 +15,6 @@ variables:
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '- task: Docker@2
   inputs:
-    containerRegistry: 'santhos'
-    repository: 'santhos'
-    command: 'buildAndPush'
-    Dockerfile: '**/Dockerfile'
-    buildContext: '$(Build.SourcesDirectory)''
-  tag: '$(Build.BuildId)'
+    
+
 
