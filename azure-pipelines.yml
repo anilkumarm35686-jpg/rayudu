@@ -9,30 +9,16 @@ pool:
 
 # Variables
 variables:
-  dockerRegistryServiceConnection: 'anil-svc-do'
+  dockerRegistryServiceConnection: 'kiranscvc'
   containerRegistry: 'anilacr.azurecr.io'
-  repository: 'santhos'
-  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
-  buildContext: '$(Build.SourcesDirectory)'
-  tag: '$(Build.BuildId)'
+  repository: 'kiran'
+  inputs:
+   - stage: buildstage
+    displayName: Docker Build Stage
 
-# Stages
-stages:
-- stage: buildstage
-  displayName: 'Docker Build Stage'
+    jobs:
+      - job: buildjob
+        displayName: Docker Build and Push
 
-  jobs:
-  - job: buildjob
-    displayName: 'Docker Build and Push'
-
-    steps:
-    - task: Docker@2
-      displayName: 'Build and Push Docker Image'
-      inputs:
-        containerRegistry: '$(dockerRegistryServiceConnection)'
-        repository: '$(repository)'
-        command: 'buildAndPush'
-        Dockerfile: '$(dockerfilepath)'
-        buildContext: '$(buildContext)'
-        tags: |
-          $(tag)
+        steps:
+           
